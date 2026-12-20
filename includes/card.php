@@ -1,0 +1,1 @@
+<a class="card" href="product.php?id=<?=$p['id']?>"><div class="img"><?php if($p['badge']): ?><span class="badge"><?=e($p['badge'])?></span><?php endif; ?></div><h3><?=e($p['name'])?></h3><p><?php if($p['sale_price']): ?><s><?=price($p['price'])?></s> <?=price($p['sale_price'])?><?php else: ?><?=price($p['price'])?><?php endif; ?></p></a>

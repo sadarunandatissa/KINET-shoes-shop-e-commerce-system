@@ -1,0 +1,9 @@
+<?php require '../includes/config.php';require_role(['admin','staff']);
+$q=fn($sql)=>$pdo->query($sql)->fetchColumn();
+$st=['Total revenue'=>price($q("SELECT COALESCE(SUM(total),0) FROM orders WHERE status<>'cancelled'")),'Total orders'=>$q('SELECT COUNT(*) FROM orders'),'Pending orders'=>$q("SELECT COUNT(*) FROM orders WHERE status='pending'"),'Customers'=>$q("SELECT COUNT(*) FROM users WHERE role='customer'"),'Products'=>$q('SELECT COUNT(*) FROM products'),'Low stock (<5)'=>$q('SELECT COUNT(*) FROM product_sizes WHERE stock<5')];
+if($_SERVER['REQUEST_METHOD']==='POST'){check_csrf();if(in_array($_POST['status'],['pending','processing','shipped','completed','cancelled'])){$pdo->prepare('UPDATE orders SET status=? WHERE id=?')->execute([$_POST['status'],(int)$_POST['id']]);log_act('order_status',$_POST['id'].'→'.$_POST['status']);}header('Location: index.php');exit;}
+$orders=$pdo->query('SELECT * FROM orders ORDER BY id DESC LIMIT 10')->fetchAll(); ?>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>KINET Admin</title><link rel="stylesheet" href="../assets/css/style.css"></head><body><main>
+<h1>Admin Dashboard</h1><p><a href="products.php">Products</a> · <a href="../logout.php">Logout</a></p>
+<div class="grid"><?php foreach($st as $k=>$v): ?><div class="card"><h3><?=e($k)?></h3><p><?=e($v)?></p></div><?php endforeach; ?></div>
+<h2>Recent orders</h2><?php foreach($orders as $o): ?><form method="post" class="row"><?=csrf()?><input type="hidden" name="id" value="<?=$o['id']?>"><span><?=e($o['ref'])?> · <?=e($o['name'])?> · <?=price($o['total'])?></span><select name="status"><?php foreach(['pending','processing','shipped','completed','cancelled'] as $s): ?><option <?=$o['status']==$s?'selected':''?>><?=$s?></option><?php endforeach; ?></select><button class="btn">Save</button></form><?php endforeach; ?></main></body></html>

@@ -1,0 +1,1 @@
+</main><footer class="footer"><div><strong>KINET</strong><p>Comfort in motion.</p></div><div><p>info@kinet.lk · +94 11 000 0000</p><p>Shipping · Returns · Privacy · Terms</p></div></footer><script src="<?=BASE_URL?>/assets/js/app.js"></script></body></html>
