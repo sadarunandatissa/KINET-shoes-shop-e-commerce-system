@@ -1,0 +1,3 @@
+<?php require '../includes/admin.php';admin_guard('admin');$keys=['announce','hero_title','hero_text','promo_text'];
+if($_SERVER['REQUEST_METHOD']==='POST'){check_csrf();foreach($keys as $k)$pdo->prepare('INSERT INTO settings VALUES(?,?) ON DUPLICATE KEY UPDATE v=VALUES(v)')->execute([$k,$_POST[$k]??'']);log_act('homepage_update');flash('Saved.');}
+admin_head('Homepage');?><form method="post" class="form"><?=csrf()?><?php foreach($keys as $k) echo '<label>'.$k.'<input name="'.$k.'" value="'.e(setting($k)).'"></label>'; ?><button class="btn">Save</button></form><p>Featured products: set badges (New / Bestseller / Sale) on the Products page.</p><?php admin_end(); ?>
