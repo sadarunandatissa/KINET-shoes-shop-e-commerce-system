@@ -1,0 +1,10 @@
+<?php require '../includes/admin.php';admin_guard('orders');
+if($_SERVER['REQUEST_METHOD']==='POST'){check_csrf();$id=(int)$_POST['id'];$st=$_POST['status'];$o=$pdo->prepare('SELECT status,payment_method FROM orders WHERE id=?');$o->execute([$id]);$o=$o->fetch();
+ if($o&&in_array($st,['pending','processing','shipped','completed','cancelled'])&&$o['status']!==$st){
+  if($st==='cancelled'){foreach($pdo->query('SELECT * FROM order_items WHERE order_id='.$id) as $i)$pdo->prepare('UPDATE product_sizes SET stock=stock+? WHERE product_id=? AND size=?')->execute([$i['qty'],$i['product_id'],$i['size']]);}
+  $pdo->prepare('UPDATE orders SET status=? WHERE id=?')->execute([$st,$id]);if($st==='completed'&&$o['payment_method']==='Cash on Delivery')$pdo->prepare("UPDATE orders SET payment_status='paid' WHERE id=?")->execute([$id]);log_act('order_status',"#$id {$o['status']}→$st");}
+ flash('Order updated.');}
+admin_head('Orders');
+if(isset($_GET['id'])){$o=$pdo->prepare('SELECT * FROM orders WHERE id=?');$o->execute([(int)$_GET['id']]);if($o=$o->fetch()){echo '<p>'.e($o['ref']).' · '.e($o['name']).' · '.e($o['phone']).' · '.e($o['address']).' · '.e($o['payment_method']).' ('.e($o['payment_status']).') · '.price($o['total']).'</p>';foreach($pdo->query('SELECT * FROM order_items WHERE order_id='.(int)$o['id']) as $i)echo '<p>'.e($i['name']).' · '.e($i['size']).' × '.$i['qty'].'</p>';}}
+$f=in_array($_GET['status']??'',['pending','processing','shipped','completed','cancelled'])?$_GET['status']:'';$q=$pdo->prepare('SELECT * FROM orders '.($f?'WHERE status=?':'').' ORDER BY id DESC LIMIT 100');$q->execute($f?[$f]:[]);
+foreach($q as $o): ?><form method="post" class="row"><?=csrf()?><input type="hidden" name="id" value="<?=$o['id']?>"><a href="?id=<?=$o['id']?>"><?=e($o['ref'])?></a><span><?=e($o['name'])?> · <?=price($o['total'])?> · <?=e($o['payment_status'])?></span><select name="status"><?php foreach(['pending','processing','shipped','completed','cancelled'] as $s) echo '<option '.($o['status']==$s?'selected':'').'>'.$s.'</option>'; ?></select><button class="btn">Save</button></form><?php endforeach; admin_end(); ?>
