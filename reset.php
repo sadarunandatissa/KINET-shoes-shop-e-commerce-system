@@ -1,0 +1,5 @@
+<?php require 'includes/header.php';$h=hash('sha256',$_GET['t']??$_POST['t']??'x');$err='';$ok=false;
+$s=$pdo->prepare('SELECT id FROM users WHERE reset_token=? AND reset_expires>NOW()');$s->execute([$h]);$id=$s->fetchColumn();
+if($id&&$_SERVER['REQUEST_METHOD']==='POST'){check_csrf();if(!strong_pw($_POST['password']))$err='Password needs 8+ chars, a capital letter and a number.';else{$pdo->prepare('UPDATE users SET password_hash=?,reset_token=NULL,reset_expires=NULL,failed_attempts=0,locked_until=NULL WHERE id=?')->execute([password_hash($_POST['password'],PASSWORD_DEFAULT),$id]);$ok=true;}} ?>
+<h1>Reset password</h1><?php if($ok): ?><p>Password updated. <a href="login.php">Login</a></p><?php elseif(!$id): ?><p class="err">Invalid or expired link.</p><?php else: if($err) echo '<p class="err">'.e($err).'</p>'; ?><form method="post" class="form"><?=csrf()?><input type="hidden" name="t" value="<?=e($_GET['t']??$_POST['t'])?>"><input type="password" name="password" placeholder="New password" required><button class="btn">Update</button></form><?php endif; ?>
+<?php require 'includes/footer.php'; ?>
