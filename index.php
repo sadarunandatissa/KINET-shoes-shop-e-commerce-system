@@ -4,6 +4,7 @@ $best=$pdo->query("SELECT * FROM products WHERE is_published=1 AND badge='Bestse
 $cats=$pdo->query('SELECT * FROM categories LIMIT 6')->fetchAll();
 $rev=$pdo->query("SELECT r.rating,r.comment,u.name FROM reviews r JOIN users u ON u.id=r.user_id WHERE r.status='approved' ORDER BY r.id DESC LIMIT 3")->fetchAll(); ?>
 <section class="hero"><h1><?=e(setting('hero_title','Comfort in motion'))?></h1><p><?=e(setting('hero_text'))?></p><a class="btn" href="shop.php">Shop now</a></section>
+// shop by category
 <h2>Shop by Category</h2><div class="grid"><?php foreach($cats as $c): ?><a class="card" href="category.php?slug=<?=e($c['slug'])?>"><h3><?=e($c['name'])?></h3></a><?php endforeach; ?></div>
 <h2>New Arrivals</h2><div class="grid"><?php foreach($new as $p) include 'includes/card.php'; ?></div>
 <h2>Best Sellers</h2><div class="grid"><?php foreach($best as $p) include 'includes/card.php'; ?></div>
