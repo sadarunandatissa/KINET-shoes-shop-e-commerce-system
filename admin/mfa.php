@@ -1,0 +1,6 @@
+<?php require '../includes/admin.php';require_role(['admin','staff']);$s=$pdo->prepare('SELECT mfa_secret FROM users WHERE id=?');$s->execute([user()['id']]);$sec=$s->fetchColumn();$setup=!$sec;$err='';
+if($setup)$sec=$_SESSION['new_secret']??=totp_secret();
+if($_SERVER['REQUEST_METHOD']==='POST'){check_csrf();if(totp_verify($sec,$_POST['code']??'')){if($setup){$pdo->prepare('UPDATE users SET mfa_secret=? WHERE id=?')->execute([$sec,user()['id']]);unset($_SESSION['new_secret']);log_act('mfa_enabled');}session_regenerate_id(true);$_SESSION['mfa_ok']=true;header('Location: index.php');exit;}$err='Invalid code.';log_act('mfa_failed');} ?>
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../assets/css/style.css"><title>MFA</title></head><body><main><h1>Two-factor authentication</h1>
+<?php if($setup): ?><p>Add this key to Google Authenticator / Authy (time-based, 6 digits):</p><p><strong><?=e($sec)?></strong></p><p><small>otpauth://totp/KINET:<?=e(user()['name'])?>?secret=<?=e($sec)?>&issuer=KINET</small></p><?php endif; if($err) echo '<p class="err">'.e($err).'</p>'; ?>
+<form method="post" class="form"><?=csrf()?><input name="code" placeholder="6-digit code" inputmode="numeric" required><button class="btn">Verify</button></form></main></body></html>
