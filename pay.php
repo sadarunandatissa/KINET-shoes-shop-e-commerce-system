@@ -1,0 +1,5 @@
+<?php require 'includes/config.php';$s=$pdo->prepare("SELECT * FROM orders WHERE ref=? AND payment_status='unpaid'");$s->execute([$_GET['ref']??'']);$o=$s->fetch();
+if(!$o||($_SESSION['pay_ref']??'')!==$o['ref'])exit('Order not found');
+$amt=number_format($o['total'],2,'.','');$hash=strtoupper(md5(PAYHERE_ID.$o['ref'].$amt.'LKR'.strtoupper(md5(PAYHERE_SECRET)))); ?>
+<!DOCTYPE html><html><body onload="document.getElementById('f').submit()"><p>Redirecting to secure payment…</p>
+<form id="f" method="post" action="<?=PAYHERE_URL?>"><?php foreach(['merchant_id'=>PAYHERE_ID,'return_url'=>site_url('order-confirmation.php?ref='.$o['ref'].'&email='.urlencode($o['email'])),'cancel_url'=>site_url('cart.php'),'notify_url'=>site_url('payhere_notify.php'),'order_id'=>$o['ref'],'items'=>'KINET order '.$o['ref'],'currency'=>'LKR','amount'=>$amt,'first_name'=>$o['name'],'last_name'=>'-','email'=>$o['email'],'phone'=>$o['phone'],'address'=>$o['address'],'city'=>'-','country'=>'Sri Lanka','hash'=>$hash] as $k=>$v) echo '<input type="hidden" name="'.$k.'" value="'.e($v).'">'; ?><noscript><button>Pay now</button></noscript></form></body></html>
