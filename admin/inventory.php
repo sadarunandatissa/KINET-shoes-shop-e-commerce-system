@@ -1,0 +1,6 @@
+<?php require '../includes/admin.php';admin_guard('inventory');
+if($_SERVER['REQUEST_METHOD']==='POST'){check_csrf();$pid=(int)$_POST['pid'];foreach($_POST['stock']??[] as $sz=>$qty){$pdo->prepare('UPDATE product_sizes SET stock=? WHERE product_id=? AND size=?')->execute([max(0,(int)$qty),$pid,$sz]);}
+ if(preg_match('/^[0-9]{1,2}(\.5)?$/',$_POST['new_size']??''))$pdo->prepare('INSERT INTO product_sizes VALUES(?,?,?) ON DUPLICATE KEY UPDATE stock=VALUES(stock)')->execute([$pid,$_POST['new_size'],max(0,(int)$_POST['new_stock'])]);
+ log_act('stock_adjust','product '.$pid);flash('Stock updated.');}
+admin_head('Inventory');foreach($pdo->query('SELECT id,name FROM products ORDER BY name') as $p): $z=$pdo->prepare('SELECT * FROM product_sizes WHERE product_id=? ORDER BY size');$z->execute([$p['id']]); ?>
+<form method="post" class="row"><?=csrf()?><input type="hidden" name="pid" value="<?=$p['id']?>"><strong><?=e($p['name'])?></strong><?php foreach($z as $s): ?><label><?=e($s['size'])?> <input type="number" min="0" name="stock[<?=e($s['size'])?>]" value="<?=$s['stock']?>" style="width:70px"></label><?php endforeach; ?><input name="new_size" placeholder="New size" style="width:80px"><input name="new_stock" type="number" placeholder="Qty" style="width:70px"><button class="btn">Save</button></form><?php endforeach; admin_end(); ?>
