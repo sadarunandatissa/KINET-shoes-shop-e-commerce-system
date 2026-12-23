@@ -1,0 +1,223 @@
+body {
+  overflow-x: hidden;
+}
+.ab {
+  font-family: "Inter", Helvetica, Arial, sans-serif;
+  font-weight: 300;
+  color: #111;
+}
+.ab .full {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding-left: 40px;
+  padding-right: 40px;
+}
+.ab-eyebrow {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #8a857c;
+  margin: 0 0 18px;
+}
+.ab h1,
+.ab h2,
+.ab h3,
+.ab blockquote {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 400;
+}
+.ab-hero {
+  background: radial-gradient(ellipse at 75% 30%, #2a2622 0%, #111 65%);
+  color: #f7f3ea;
+  padding-top: 120px;
+  padding-bottom: 120px;
+}
+.ab-hero .ab-eyebrow {
+  color: #d8c3a5;
+}
+.ab-hero h1 {
+  font-size: clamp(52px, 9vw, 116px);
+  line-height: 0.95;
+  margin: 0 0 28px;
+}
+.ab-lead {
+  font-size: 17px;
+  max-width: 440px;
+  line-height: 1.7;
+  color: rgba(247, 243, 234, 0.7);
+  margin: 0;
+}
+.ab-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  padding-top: 110px;
+}
+.ab-media {
+  aspect-ratio: 4/5;
+  background: #e9e2d3 center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ab-media span {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 140px;
+  color: rgba(138, 133, 124, 0.4);
+}
+.ab-text h2 {
+  font-size: clamp(32px, 4vw, 50px);
+  line-height: 1.1;
+  margin: 0 0 26px;
+}
+.ab-text p {
+  line-height: 1.8;
+  color: #4a463f;
+  margin: 0 0 16px;
+  max-width: 480px;
+}
+.ab-split.rev .ab-text {
+  order: -1;
+}
+.ab-quote {
+  margin-top: 110px;
+  background: #d8c3a5;
+  text-align: center;
+  padding-top: 110px;
+  padding-bottom: 110px;
+}
+.ab-quote .ab-eyebrow {
+  color: #5c5547;
+}
+.ab-quote blockquote {
+  font-size: clamp(30px, 5vw, 60px);
+  line-height: 1.15;
+  margin: 0 auto;
+  max-width: 900px;
+}
+.ab-mv {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  padding-top: 110px;
+}
+.ab-mv > div {
+  padding: 0 56px;
+}
+.ab-mv > div:first-child {
+  border-right: 1px solid rgba(17, 17, 17, 0.15);
+  padding-left: 0;
+}
+.ab-mv > div:last-child {
+  padding-right: 0;
+}
+.ab-mv h3 {
+  font-size: 34px;
+  line-height: 1.15;
+  margin: 0 0 18px;
+}
+.ab-mv p:last-child {
+  line-height: 1.8;
+  color: #4a463f;
+  margin: 0;
+}
+.ab-list {
+  list-style: none;
+  padding: 0;
+  margin: 30px 0 0;
+  border-top: 1px solid rgba(17, 17, 17, 0.15);
+}
+.ab-list li {
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(17, 17, 17, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ab-list strong {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  font-size: 22px;
+}
+.ab-list span {
+  font-size: 14px;
+  color: #6c675e;
+}
+.ab-cta {
+  margin-top: 110px;
+  background: #111;
+  color: #f7f3ea;
+  text-align: center;
+  padding-top: 100px;
+  padding-bottom: 100px;
+}
+.ab-cta h2 {
+  font-size: clamp(36px, 5vw, 64px);
+  margin: 0 0 34px;
+}
+.ab-btn {
+  display: inline-block;
+  padding: 16px 38px;
+  border: 1px solid #d8c3a5;
+  color: #d8c3a5;
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  transition: 0.35s;
+}
+.ab-btn:hover {
+  background: #d8c3a5;
+  color: #111;
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s ease;
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+@media (max-width: 800px) {
+  .ab .full {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .ab-hero {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+  .ab-split {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding-top: 70px;
+  }
+  .ab-split.rev .ab-text {
+    order: 0;
+  }
+  .ab-mv {
+    grid-template-columns: 1fr;
+    gap: 44px;
+    padding-top: 70px;
+  }
+  .ab-mv > div {
+    padding: 0 !important;
+    border: 0 !important;
+  }
+  .ab-quote,
+  .ab-cta {
+    margin-top: 70px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
