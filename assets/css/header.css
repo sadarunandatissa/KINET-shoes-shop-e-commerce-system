@@ -1,0 +1,236 @@
+.sh-announce {
+  background: #111;
+  color: #d8c3a5;
+  text-align: center;
+  padding: 9px 16px;
+  font:
+    400 11px/1.4 "Inter",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(247, 243, 234, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(17, 17, 17, 0.1);
+  font-family: "Inter", Helvetica, Arial, sans-serif;
+}
+.sh-bar {
+  max-width: 1400px;
+  margin: auto;
+  padding: 0 40px;
+  height: 76px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+}
+.site-header a {
+  color: #111;
+  text-decoration: none;
+}
+.sh-logo {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  font-size: 28px;
+  letter-spacing: 0.55em;
+  margin-right: -0.55em;
+  text-align: center;
+}
+.sh-links {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+.sh-links > a,
+.sh-icons a {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  position: relative;
+  padding: 6px 0;
+}
+.sh-links > a::after,
+.sh-icons a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background: #d8c3a5;
+  transition: width 0.35s;
+}
+.sh-links > a:hover::after,
+.sh-icons a:hover::after {
+  width: 100%;
+}
+.sh-sale {
+  color: #8a6d3b !important;
+}
+.sh-icons {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  justify-content: flex-end;
+}
+.sh-search input {
+  width: 110px;
+  border: 0;
+  border-bottom: 1px solid #8a857c;
+  background: transparent;
+  padding: 6px 2px;
+  font:
+    300 13px "Inter",
+    sans-serif;
+  color: #111;
+  outline: 0;
+  transition:
+    width 0.4s,
+    border-color 0.3s;
+}
+.sh-search input:focus {
+  width: 190px;
+  border-color: #111;
+}
+.sh-search input::placeholder {
+  color: #8a857c;
+}
+.sh-cart {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.sh-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: #111;
+  color: #d8c3a5;
+  font-size: 10px;
+  letter-spacing: 0;
+}
+.sh-toggle,
+.sh-burger,
+.sh-mobile {
+  display: none;
+}
+@media (max-width: 900px) {
+  .sh-bar {
+    padding: 0 20px;
+    height: 64px;
+    grid-template-columns: 44px 1fr 44px;
+    gap: 8px;
+  }
+  .sh-logo {
+    font-size: 22px;
+    letter-spacing: 0.4em;
+    margin-right: -0.4em;
+  }
+  .sh-search,
+  .sh-hide-m {
+    display: none;
+  }
+  .sh-icons {
+    gap: 0;
+  }
+  .sh-burger {
+    display: flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    cursor: pointer;
+  }
+  .sh-burger span,
+  .sh-burger span::before,
+  .sh-burger span::after {
+    display: block;
+    width: 22px;
+    height: 1px;
+    background: #111;
+    position: relative;
+    transition: 0.3s;
+  }
+  .sh-burger span::before,
+  .sh-burger span::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+  .sh-burger span::before {
+    top: -7px;
+  }
+  .sh-burger span::after {
+    top: 7px;
+  }
+  .sh-toggle:checked ~ .sh-burger span {
+    background: transparent;
+  }
+  .sh-toggle:checked ~ .sh-burger span::before {
+    top: 0;
+    transform: rotate(45deg);
+  }
+  .sh-toggle:checked ~ .sh-burger span::after {
+    top: 0;
+    transform: rotate(-45deg);
+  }
+  .sh-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: #f7f3ea;
+    padding: 8px 20px 24px;
+    border-bottom: 1px solid rgba(17, 17, 17, 0.1);
+    max-height: calc(100vh - 110px);
+    overflow-y: auto;
+  }
+  .sh-toggle:checked ~ .sh-links {
+    display: flex;
+  }
+  .sh-links > a,
+  .sh-mobile a {
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(17, 17, 17, 0.08);
+    font-size: 12px;
+  }
+  .sh-mobile {
+    display: flex;
+    flex-direction: column;
+  }
+  .sh-mobile a {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #111;
+  }
+  .sh-search-m {
+    padding: 14px 0;
+  }
+  .sh-search-m input {
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid #8a857c;
+    background: transparent;
+    padding: 8px 2px;
+    font:
+      300 14px "Inter",
+      sans-serif;
+    outline: 0;
+  }
+}
