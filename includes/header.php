@@ -1,6 +1,6 @@
 <?php require_once __DIR__.'/config.php'; $cc=array_sum($_SESSION['cart']??[]); ?>
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title><?=e($title??'KINET — Comfort in motion')?></title><link rel="stylesheet" href="<?=BASE_URL?>/assets/css/style.css"></head><body>
+<title><?=e($title??'KINET — Comfort in motion')?></title><link rel="stylesheet" href="<?=BASE_URL?>/assets/css/style.css"><?php if(!empty($css)) echo '<link rel="stylesheet" href="'.BASE_URL.'/assets/css/'.e($css).'">'; ?></head><body>
 <div class="announce"><?=e(setting('announce','Free shipping over LKR 25,000'))?></div>
 <nav class="nav"><a class="logo" href="<?=BASE_URL?>/index.php">KINET</a>
 <div class="links"><a href="<?=BASE_URL?>/shop.php?gender=men">Men</a><a href="<?=BASE_URL?>/shop.php?gender=women">Women</a><a href="<?=BASE_URL?>/shop.php?gender=kids">Kids</a><a href="<?=BASE_URL?>/shop.php?gender=unisex">Unisex</a></div>
