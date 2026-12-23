@@ -1,0 +1,218 @@
+.wl {
+  font-family: "Inter", Helvetica, Arial, sans-serif;
+  font-weight: 300;
+  color: #111;
+  padding-top: 48px;
+}
+.wl h1,
+.wl h2 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 400;
+}
+.wl-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #8a857c;
+  margin: 0 0 14px;
+}
+.wl-head {
+  margin-bottom: 48px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(17, 17, 17, 0.15);
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+.wl-head > p:first-child {
+  flex-basis: 100%;
+  margin: 0;
+}
+.wl-head h1 {
+  font-size: clamp(40px, 5vw, 60px);
+  line-height: 1;
+  margin: 0;
+  flex: 1;
+}
+.wl-count {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8a857c;
+  margin: 0;
+}
+.wl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 48px 28px;
+}
+.wl-card {
+  position: relative;
+}
+.wl-x {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  margin: 0;
+}
+.wl-x button {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(247, 243, 234, 0.92);
+  color: #111;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.wl-x button:hover {
+  background: #111;
+  color: #f7f3ea;
+}
+.wl-img {
+  display: block;
+  position: relative;
+  aspect-ratio: 4/5;
+  background: #e9e2d3;
+  overflow: hidden;
+  text-decoration: none;
+}
+.wl-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s;
+}
+.wl-card:hover .wl-img img {
+  transform: scale(1.05);
+}
+.wl-img span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 96px;
+  color: rgba(138, 133, 124, 0.4);
+}
+.wl-badge,
+.wl-sold {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  font-style: normal;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  background: #f7f3ea;
+  color: #111;
+}
+.wl-sold {
+  background: #111;
+  color: #d8c3a5;
+}
+.wl-info {
+  padding-top: 18px;
+  text-align: center;
+}
+.wl-info h3 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  font-size: 22px;
+  margin: 0 0 6px;
+}
+.wl-info h3 a {
+  color: #111;
+  text-decoration: none;
+}
+.wl-price {
+  font-size: 14px;
+  margin: 0 0 12px;
+}
+.wl-price s {
+  color: #8a857c;
+  margin-left: 10px;
+}
+.wl-sizes {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0 0 18px;
+}
+.wl-sizes span {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #8a857c;
+  margin-right: 6px;
+}
+.wl-sizes b {
+  font-weight: 400;
+  font-size: 12px;
+  border: 1px solid #d8d2c5;
+  padding: 3px 8px;
+}
+.wl-btn {
+  display: block;
+  background: #111;
+  color: #f7f3ea;
+  border: 1px solid #111;
+  padding: 14px;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: 0.35s;
+}
+.wl-btn:hover {
+  background: transparent;
+  color: #111;
+}
+.wl-link {
+  display: inline-block;
+  margin-top: 56px;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #111;
+  text-decoration: none;
+  border-bottom: 1px solid #d8c3a5;
+  padding-bottom: 3px;
+}
+.wl-empty {
+  text-align: center;
+  padding: 80px 0 40px;
+}
+.wl-empty h2 {
+  font-size: 42px;
+  margin: 0 0 10px;
+}
+.wl-empty p {
+  color: #8a857c;
+  margin: 0 0 32px;
+}
+.wl-empty .wl-btn {
+  display: inline-block;
+  padding: 16px 40px;
+}
+@media (max-width: 700px) {
+  .wl {
+    padding-top: 32px;
+  }
+  .wl-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 36px 14px;
+  }
+  .wl-info h3 {
+    font-size: 18px;
+  }
+}
