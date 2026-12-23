@@ -9,7 +9,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){check_csrf();$act=$_POST['act']??'cart';
   if($st===false||$st<1)$msg='Select an available size.';else{$k=$pid.':'.$size;$_SESSION['cart'][$k]=min($st,($_SESSION['cart'][$k]??0)+$qty);header('Location: '.(isset($_POST['buy'])?'checkout.php':'cart.php'));exit;}}}
 $rv=array_values(array_diff($_SESSION['rv']??[],[$pid]));$_SESSION['rv']=array_slice(array_merge([$pid],$rv),0,6);
 $q=$pdo->prepare("SELECT AVG(rating),COUNT(*) FROM reviews WHERE product_id=? AND status='approved'");$q->execute([$pid]);[$avg,$cnt]=$q->fetch(PDO::FETCH_NUM);
-$q=$pdo->prepare("SELECT r.*,u.name FROM reviews r JOIN users u ON u.id=r.user_id WHERE product_id=? AND status='approved' ORDER BY r.id DESC");$q->execute([$pid]);$revs=$q->fetchAll();
+$q=$pdo->prepare("SELECT r.*,u.name FROM reviews r JOIN users u ON u.id=r.user_id WHERE r.product_id=? AND r.status='approved' ORDER BY r.id DESC");$q->execute([$pid]);$revs=$q->fetchAll();
 $q=$pdo->prepare('SELECT * FROM products WHERE category_id=? AND id<>? AND is_published=1 LIMIT 4');$q->execute([$P['category_id'],$pid]);$rel=$q->fetchAll();
 $rvp=$rv?$pdo->query('SELECT * FROM products WHERE is_published=1 AND id IN ('.implode(',',array_map('intval',array_slice($rv,0,4))).')')->fetchAll():[];
 $main=$imgs[0]??$P['image']; ?>

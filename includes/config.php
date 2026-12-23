@@ -1,6 +1,9 @@
 <?php
 const DB_HOST='localhost',DB_NAME='kinet',DB_USER='root',DB_PASS='';
-const BASE_URL='/kinet'; const PAYHERE_ID='1200000'; const PAYHERE_SECRET='CHANGE_ME'; const PAYHERE_URL='https://sandbox.payhere.lk/pay/checkout'; const DELIVERY_FEE=450; const FREE_SHIP_OVER=25000;
+$baseDir=str_replace('\\','/',dirname($_SERVER['SCRIPT_NAME']??'/'));
+if(basename($baseDir)==='admin')$baseDir=dirname($baseDir);
+define('BASE_URL',rtrim($baseDir,'/'));
+const PAYHERE_ID='1200000'; const PAYHERE_SECRET='CHANGE_ME'; const PAYHERE_URL='https://sandbox.payhere.lk/pay/checkout'; const DELIVERY_FEE=450; const FREE_SHIP_OVER=25000;
 session_set_cookie_params(['httponly'=>true,'samesite'=>'Lax','secure'=>!empty($_SERVER['HTTPS'])]);
 session_start();
 if(isset($_SESSION['last'])&&time()-$_SESSION['last']>1800){session_unset();session_destroy();session_start();}
