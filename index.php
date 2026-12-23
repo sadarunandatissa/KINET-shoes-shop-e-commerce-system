@@ -1,8 +1,10 @@
 <?php require 'includes/header.php';
+
 $new=$pdo->query('SELECT * FROM products WHERE is_published=1 ORDER BY created_at DESC LIMIT 4')->fetchAll();
 $best=$pdo->query("SELECT * FROM products WHERE is_published=1 AND badge='Bestseller' LIMIT 4")->fetchAll();
 $cats=$pdo->query('SELECT * FROM categories LIMIT 6')->fetchAll();
 $rev=$pdo->query("SELECT r.rating,r.comment,u.name FROM reviews r JOIN users u ON u.id=r.user_id WHERE r.status='approved' ORDER BY r.id DESC LIMIT 3")->fetchAll(); ?>
+<link rel="stylesheet" href="assets/css/style.css">
 <section class="hero"><h1><?=e(setting('hero_title','Comfort in motion'))?></h1><p><?=e(setting('hero_text'))?></p><a class="btn" href="shop.php">Shop now</a></section>
 // shop by category
 <h2>Shop by Category</h2><div class="grid"><?php foreach($cats as $c): ?><a class="card" href="category.php?slug=<?=e($c['slug'])?>"><h3><?=e($c['name'])?></h3></a><?php endforeach; ?></div>
